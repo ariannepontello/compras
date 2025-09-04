@@ -1,0 +1,26 @@
+total = 0
+mais_de_mil = 0
+produto_mais_barato = ""
+preco_mais_barato = 0
+primeiro = True
+
+while True:
+    nome = input("Digite o nome do produto: ")
+    preco = float(input("Digite o preço do produto: R$ "))
+    total += preco
+
+    if preco > 1000:
+        mais_de_mil += 1
+
+    if primeiro or preco < preco_mais_barato:
+        preco_mais_barato = preco
+        produto_mais_barato = nome
+        primeiro = False
+
+    continuar = input("Deseja adicionar mais produtos? (S/N): ").strip().upper()
+    if continuar == "N":
+        break
+
+print(f"Total gasto na compra: R$ {total:.2f}")
+print(f"Quantidade de produtos que custam mais de R$1000: {mais_de_mil}")
+print(f"Produto mais barato: {produto_mais_barato}")
